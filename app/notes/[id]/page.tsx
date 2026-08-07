@@ -1,4 +1,4 @@
-import NotesClient from "../Notes.client";
+import NotesClient from "./NoteDetails.client";
 import { fetchNoteById } from "../../../lib/api";
 import {
   dehydrate,
