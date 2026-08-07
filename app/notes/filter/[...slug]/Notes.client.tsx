@@ -8,8 +8,8 @@ import { useDebouncedCallback } from "use-debounce";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { fetchNotes } from "../../lib/api"
-import Loader from "../loading";
+import { fetchNotes } from "@/lib/api"
+import Loader from "@/components/Loader/Loader";
 import toast, { Toaster } from "react-hot-toast";
 
 

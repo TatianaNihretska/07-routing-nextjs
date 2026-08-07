@@ -8,7 +8,7 @@ interface FetchNotesResponse {
 const token = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
  axios.defaults.baseURL= "https://notehub-public.goit.study/api";
 
-export const fetchNotes = async (searchQuery: string, page: number) => {
+export const fetchNotes = async (searchQuery: string, page: number, tag?: string) => {
   const response = await axios.get<FetchNotesResponse>(
     "/notes",
     {
@@ -16,6 +16,7 @@ export const fetchNotes = async (searchQuery: string, page: number) => {
         search: searchQuery,
         page,
         perPage: 12,
+        tag,
       },
       headers: {
         Authorization: `Bearer ${token}`,
