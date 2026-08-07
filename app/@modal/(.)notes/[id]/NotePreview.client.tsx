@@ -1,14 +1,18 @@
-"use client";
+'use client';
 
-import Modal from "@/components/Modal/Modal";
-import css from "./NotePreview.module.css";
-import { useParams, useRouter } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
-import { fetchNoteById } from "@/lib/api";
+import { useRouter } from 'next/navigation';
+import { useQuery } from '@tanstack/react-query';
 
-const NotePreviewClient = () => {
-  const { id } = useParams<{ id: string }>();
+import Modal from '@/components/Modal/Modal';
+import { fetchNoteById } from '@/lib/api';
 
+import css from './NotePreview.module.css';
+
+type Props = {
+  id: string;
+};
+
+const NotePreviewClient = ({ id }: Props) => {
   const router = useRouter();
 
   const {
@@ -16,31 +20,47 @@ const NotePreviewClient = () => {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["note", id],
+    queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
   });
 
-  if (isLoading) return <p>Loading, please wait...</p>;
+  const handleClose = () => {
+    router.back();
+  };
 
-  if (error || !noteItem) return <p>Something went wrong.</p>;
+  if (isLoading) {
+    return <p>Loading, please wait...</p>;
+  }
+
+  if (error || !noteItem) {
+    return <p>Something went wrong.</p>;
+  }
 
   return (
-    <Modal
-      onClose={() => {
-        router.back();
-      }}
-    >
+    <Modal onClose={handleClose}>
       <div className={css.container}>
         <div className={css.item}>
           <div className={css.header}>
             <h2>{noteItem.title}</h2>
           </div>
+
           <p className={css.tag}>{noteItem.tag}</p>
-          <p className={css.content}>{noteItem.content}</p>
-          <p className={css.date}>{noteItem.createdAt}</p>
+
+          <p className={css.content}>
+            {noteItem.content}
+          </p>
+
+          <p className={css.date}>
+            {noteItem.createdAt}
+          </p>
         </div>
-        <button onClick={() => router.back()} className={css.backBtn}>
+
+        <button
+          type="button"
+          onClick={handleClose}
+          className={css.backBtn}
+        >
           Back
         </button>
       </div>

@@ -2,32 +2,34 @@ import {
   dehydrate,
   HydrationBoundary,
   QueryClient,
-} from "@tanstack/react-query";
-import NotesClient from "./Notes.client";
-import { fetchNotes } from "@/lib/api";
+} from '@tanstack/react-query';
+
+import NotesClient from './Notes.client';
+import { fetchNotes } from '@/lib/api';
 
 interface Props {
-  searchParams: {
-    searchQuery: string;
-    currentPage: number;
-  };
+  params: Promise<{
+    slug: string[];
+  }>;
 }
 
-const Notes = async ({ searchParams }: Props) => {
-  const searchQuery = searchParams?.searchQuery ?? "";
-  const currentPage = Number(searchParams?.currentPage) || 1;
+const Notes = async ({ params }: Props) => {
+  const { slug } = await params;
+
+  const tag = slug[0] === 'all' ? undefined : slug[0];
 
   const queryClient = new QueryClient();
 
   await queryClient.prefetchQuery({
-    queryKey: ["notes", searchQuery, currentPage],
-    queryFn: () => fetchNotes(searchQuery, currentPage),
+    queryKey: ['notes', tag, '', 1],
+    queryFn: () => fetchNotes('', 1, tag),
   });
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NotesClient />
+      <NotesClient tag={slug[0]} />
     </HydrationBoundary>
   );
 };
+
 export default Notes;
